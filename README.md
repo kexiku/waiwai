@@ -38,4 +38,8 @@ ZSH_THEME="waiwai"
 - :poop: [Random emoji](https://gist.github.com/oshybystyi/2c30543cd48b2c9ecab0) (*core idea*)
 - :beer: [Bira](https://github.com/ohmyzsh/ohmyzsh/blob/master/themes/bira.zsh-theme) (*basic layout*)
 
+## :scroll: License
+
+This project is licensed under the MIT license, see [`LICENSE`](./LICENSE) for details.
+
 ### <p align="center"> 𓆩♡𓆪 </p>
