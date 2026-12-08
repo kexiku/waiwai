@@ -2,16 +2,16 @@
 # │
 # ✦ ─ Color & formatting ──────────────────────────────────────────────────────────────────────────
 
-RED="%{$fg[red]%}"
-GREEN="%{$fg[green]%}"
-BLUE="%{$fg[blue]%}"
-CYAN="%{$fg[cyan]%}"
-WHITE="%{$fg[white]%}"
-GRAY="%F{8}"
+RED="%F{1%}"
+GREEN="%F{2%}"
+BLUE="%F{4%}"
+CYAN="%F{6%}"
+GRAY="%F{8%}"
+WHITE="%F{15%}"
+RESET_C="%f"
 
 ITALIC=$'%{\e[3m%}'
-RESET_I=$'%{\e[0m%}'
-RESET_C="%{$reset_color%}"
+RESET_ITALIC=$'%{\e[0m%}'
 
 # ✮ SET ⋆ YOUR ⋆ BIRTHDAY ⋆ HERE ✮
 # ⋆ Use mmdd format:              │
@@ -25,27 +25,31 @@ typeset -i CURRENT_DATE=10#$(date +%m%d)
 
 # ✦ ─ Git status ──────────────────────────────────────────────────────────────────────────────────
 
-GIT_PROMPT_PREFIX="${GRAY}✦ ${ITALIC}"
-GIT_PROMPT_SUFFIX=" ${RESET_I}%f${RESET_C}"
-GIT_PROMPT_DIRTY="${RESET_I}${RED} ❤︎ ${GRAY}"
-GIT_PROMPT_CLEAN="${RESET_I}${GREEN} ☘︎ ${GRAY}"
+GIT_PROMPT_PREFIX=" %B›%b ${GRAY}${ITALIC}"
+GIT_PROMPT_SUFFIX="${RESET_ITALIC}${RESET_C}"
+GIT_PROMPT_DIRTY="${RED} ❤︎${RESET_C}"
+GIT_PROMPT_CLEAN="${GREEN} ☘︎${RESET_C}"
 
 # ✦ ─ Prompt strings ──────────────────────────────────────────────────────────────────────────────
 
-local user_name="%(!.${RED}.${CYAN})%n"
-local host_name="%(!.${RED}.${CYAN})%m"
+# # allow variables and commands in PROMPT variables
+setopt prompt_subst
+
 local user_prompt
 
+local user_name="%(!.${RED}.${CYAN})%n${RESET_C}"
+local host_name="%(!.${RED}.${CYAN})%m${RESET_C}"
+
 if (( CURRENT_DATE == BIRTHDAY )); then
-  user_prompt="%Bજ⁀➴˚｡✧${CYAN}happy b${WHITE}★${CYAN}day ${user_name}!${RESET_C}%B✧ ༘⭒｡˚%b"
+  user_prompt="%Bજ⁀➴˚｡✧${CYAN}happy b${WHITE}★${CYAN}day ${user_name}!✧ ༘⭒｡˚%b"
 else
-  user_prompt="%B${user_name}${WHITE}‧${host_name}${RESET_C}"
+  user_prompt="%B${user_name}‧${host_name}%b"
 fi
 
-local current_dir="%B${BLUE}%~${RESET_C}"
-local return_code="%B%(?..${RED}%? ❰${RESET_C})"
+local current_dir="%B${BLUE}%1~${RESET_C}%b"
+local return_code="%B%(?..${RED}%? ❰${RESET_C})%b"
 
-local emoji='%B%(?.%{$(get_emoji)%}  .${FAIL})%b'
+local emoji='%B%(?.$(get_emoji).${FAIL})%b'
 
 # ╭── 𖹭 EMOJI 𖹭 ───────────────────────────────────────────────────────────────────────────────────
 # │
@@ -636,7 +640,7 @@ zstyle ':vcs_info:git:*'   actionformats  '%b (%a)'     '%c%u'
 
 local vcs_prompt
 
-update_vcs_prompt() {
+_update_vcs_prompt() {
   vcs_info
 
   local branch=$vcs_info_msg_0_
@@ -652,37 +656,67 @@ update_vcs_prompt() {
   local state_flag=$GIT_PROMPT_CLEAN
   [[ -n $state ]] && state_flag=$GIT_PROMPT_DIRTY
 
-  vcs_prompt="${GIT_PROMPT_PREFIX}${branch}${state_flag}${GIT_PROMPT_SUFFIX}"
+  vcs_prompt="${GIT_PROMPT_PREFIX}${branch}${GIT_PROMPT_SUFFIX}${state_flag}"
 }
 
 # Update vcs status on every prompt
-add-zsh-hook precmd update_vcs_prompt
+add-zsh-hook precmd _update_vcs_prompt
+
+# ✦ ─ Separator string ────────────────────────────────────────────────────────────────────────────
+
+local separator
+
+_update_separator() {
+  [[ $PWD == $HOME ]] && separator=" " || separator=" %B›%b "
+}
+
+add-zsh-hook precmd _update_separator
 
 # ✦ ─ Prompt definition ───────────────────────────────────────────────────────────────────────────
 
-PROMPT="╭─${user_prompt} ${current_dir} \${vcs_prompt}
+PROMPT="╭─${user_prompt}\${separator}${current_dir}\${vcs_prompt}
 ╰─${emoji} "
 RPROMPT="${return_code}"
 
 # ╭── 𖹭 CHEAT SHEET 𖹭 ─────────────────────────────────────────────────────────────────────────────
 # │
-# ✦ ─ prompt format strings ───────────────────────────────────────────────────────────────────────
+# ✦ ─ prompt expansion ────────────────────────────────────────────────────────────────────────────
 
 # %n => username
 # %m => hostname (short)
 # %M => hostname (full)
-# %~ => current path
-# %* => time
 
-# ✦ ─ colors format strings ───────────────────────────────────────────────────────────────────────
+# ✦ ─ environment ─────────────────────────────────────────────────────────────────────────────────
 
-# %F{color} => set foreground color
-# %f => reset foreground color
+# %N => currently executing script
 
-# %K{color} => set background color
-# %k => reset background color
+# %c (%1~) => current directory name
+# %~ => current path (short)
+# %d => current path (full)
 
-# ✦ ─ vcs_info format strings ─────────────────────────────────────────────────────────────────────
+# ✦ ─ date & time ─────────────────────────────────────────────────────────────────────────────────
+
+# %D => current date (in yy-mm-dd format)
+# %T => current time (in 24-hour format)
+# %@ => current time (in am/pm format)
+
+# %f => a day of the month
+# %K => the hour of the day on the 24-hour clock
+# %L => the hour of the day on the 12-hour clock
+
+# %D{string} => current date formatted using the strftime function
+
+# ✦ ─ style ───────────────────────────────────────────────────────────────────────────────────────
+
+# %B / %b => bold text
+# %U / %u => underline text
+
+# %F{color} / %f => foreground color
+# %K{color} / %k => background color
+
+# %{...%} => literal escape sequence
+
+# ✦ ─ vcs_info strings ────────────────────────────────────────────────────────────────────────────
 
 # %b => current branch
 # %a => current action (rebase, merge, etc.)
@@ -696,5 +730,14 @@ RPROMPT="${return_code}"
 # ✦ ─ conditions ──────────────────────────────────────────────────────────────────────────────────
 
 # %(!.A.B) => root?
-# %(?.A.B) => last cmd success?
+# %(?.A.B) => last command success?
 # %(#.A.B) => privileged shell?
+
+# ✦ ─ special characters ──────────────────────────────────────────────────────────────────────────
+
+# %% => %
+# %) => )
+
+# ***
+
+# Source: DIE.net (https://linux.die.net/man/1/zshmisc)
