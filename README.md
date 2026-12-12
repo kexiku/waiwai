@@ -51,7 +51,15 @@ git clone https://github.com/kexiku/waiwai.git
 
 ### :link: Linking
 
-This project uses a stow-friendly folder structure, so you can easily symlink the theme file with the [Stow](https://www.gnu.org/software/stow/manual/stow.html#Introduction) utility:
+This project uses stow-friendly folder structure, so you can easily symlink the theme file with the [Stow](https://www.gnu.org/software/stow/manual/stow.html#Introduction) utility.
+
+First, make sure the themes directory exists to avoid conflicts with other Zsh themes:
+
+```sh
+mkdir -p ~/.config/zsh/themes
+```
+
+Then, you can safely stow the theme:
 
 ```sh
 stow waiwai
