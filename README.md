@@ -4,39 +4,99 @@
   <img width="1280" src="https://github.com/user-attachments/assets/ff940dce-3f30-45dd-ba3a-b0575a76e6a2" alt="Theme preview" />
 </p>
 
-*WaiWai* is a minimal zsh theme that greets you with a cute random emoji each time you open a new terminal session :whale:
+> In Japanese, *wai wai* (usually written in katakana: *ワイワイ*) is an onomatopoeic expression that describes a lively, cheerful, or noisy gathering, such as group of people at a party or a festive crowd
+
+*WaiWai* is a minimal zsh theme that greets you with a cute random emoji each time you open a new terminal session :hatching_chick:
+
+It checks the current date for over 50 worldwide and national holidays, and if a match found, WaiWai choose one special emoji to celebrate this day with you :gift_heart:
+
+With WaiWai, you'll never run into situations like "Sweet Moses, I forgot to light my menorah!" or "No one wish me a happy Pretzel day (╥﹏╥ )" - your terminal will always keep you in touch :ok_hand:
 
 ## :maracas: Features
 
-:heart_on_fire: **300+** emojis  
-:tada: **50+** holidays & special events  
-:calendar: Built-in calendar taking all things in hand  
-:birthday: Birthday greetings! *(see the theme file)*  
-:shamrock: Basic git status display  
+- :heart_on_fire: **300+** emojis  
+- :confetti_ball: **50+** holidays & special events  
+- :calendar: Built-in calendar that handles everything  
+- :birthday: Birthday greetings! *(see the theme file)*  
+- :herb: Basic git status prompt  
 
-## :egg: Requirements
+## :pushpin: Requirements
 
-- [Zsh](https://github.com/ohmyzsh/ohmyzsh/wiki/Installing-ZSH)
-- [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh/wiki)
+This theme (unlike many others) is completely [OMZ](https://ohmyz.sh)-independent.  
+You can happily use it with your Oh My Zsh setup if you want, but if you're a plain Z shell enjoyer, congrats: you won't need any extra steps to make all theme components work.
 
-### Optional:
-- [kitty](https://sw.kovidgoyal.net/kitty/) (with [bliss](https://github.com/ejohnso49/bliss-kitty-theme) theme :smirk_cat:)
-- [Lilex](https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/Lilex.zip) font
+The only package strictly required for this theme is, oddly enough, [Zsh](https://linuxize.com/post/how-to-install-and-use-zsh-on-ubuntu).
 
-## :fried_egg: Installation
+## :hammer_and_wrench: Installation
 
-- Download the [theme file](https://github.com/kexiku/waiwai/blob/main/waiwai.zsh-theme)
-- Put it in your themes directory (`~/.oh-my-zsh/custom/themes`)
-- Add this line to the `~/.zshrc`:
+WaiWai is designed as an optional component for my [dotfiles](https://github.com/kexiku/dotfiles) and works best in conjunction with some ready-made configs.
+
+These dotfile packages are recommended to be used with WaiWai:
+
+- Kitty
+- Lilex
+- Zsh
+
+You can select only the needed packages from the dotfiles setup menu (see the [installation guide](https://github.com/kexiku/dotfiles) for details).
+
+### :dna: Cloning
+
+Once you set up dotfiles, clone this repository:
+
+```sh
+git clone https://github.com/kexiku/waiwai.git
 ```
+
+### :link: Linking
+
+This project uses a stow-friendly folder structure, so you can easily symlink the theme file with the [Stow](https://www.gnu.org/software/stow/manual/stow.html#Introduction) utility:
+
+```sh
+stow waiwai
+```
+
+### :open_file_folder: Sourcing
+
+Both Oh My Zsh and the suggested Zsh dotfiles use `ZSH_THEME` environment variable to determine which theme will be sourced in all interactive shell instances.
+
+To enable the WaiWai theme, edit this variable in your `.zshrc` file:
+
+```sh
 ZSH_THEME="waiwai"
 ```
-- Restart the terminal
 
-## :bulb: Inspirations
+Finally, restart the shell:
 
-- :poop: [Random emoji](https://gist.github.com/oshybystyi/2c30543cd48b2c9ecab0) (*core idea*)
-- :beer: [Bira](https://github.com/ohmyzsh/ohmyzsh/blob/master/themes/bira.zsh-theme) (*basic layout*)
+```sh
+exec zsh
+```
+
+Hurray, WaiWai is your theme now! :tada:
+
+## :bone: Standalone installation
+
+If you prefer bare bone setup, follow these steps to install WaiWai independently:
+
+```sh
+# Clone the repo:
+git clone https://github.com/kexiku/waiwai.git
+
+# Symlink the theme file to the themes directory
+# (assuming that your themes directory is $ZDOTDIR/themes):
+ln -s $(realpath ./waiwai/waiwai.zsh.theme) "$ZDOTDIR/themes/waiwai.zsh-theme"
+
+# Add this line to .zshrc:
+source "${ZDOTDIR:-$HOME/.config/zsh}/themes/waiwai.zsh-theme"
+
+# Restart Zsh:
+exec zsh
+```
+
+## :bulb: Credits
+
+- :poop: [Random emoji](https://gist.github.com/oshybystyi/2c30543cd48b2c9ecab0) - Core idea
+- :beer: [Bira](https://github.com/ohmyzsh/ohmyzsh/blob/master/themes/bira.zsh-theme) - Basic layout
+- :lotus: [Refined](https://github.com/ohmyzsh/ohmyzsh/blob/master/themes/refined.zsh-theme) - Format string reference ("Cheat sheet")
 
 ## :scroll: License
 
