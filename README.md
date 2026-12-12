@@ -4,25 +4,26 @@
   <img width="1280" src="https://github.com/user-attachments/assets/ff940dce-3f30-45dd-ba3a-b0575a76e6a2" alt="Theme preview" />
 </p>
 
-> In Japanese, *wai wai* (usually written in katakana: *ワイワイ*) is an onomatopoeic expression that describes a lively, cheerful, or noisy gathering, such as group of people at a party or a festive crowd
+> In Japanese, **wai wai** (usually written in katakana: **ワイワイ**) is an onomatopoeic expression that describes a lively, cheerful, or noisy gathering, such as group of people at a party or a festive crowd
 
 *WaiWai* is a minimal zsh theme that greets you with a cute random emoji each time you open a new terminal session :hatching_chick:
 
-It checks the current date for over 50 worldwide and national holidays, and if a match found, WaiWai choose one special emoji to celebrate this day with you :gift_heart:
+It checks the current date for over 50 worldwide and national holidays, and if a match found, WaiWai choose one special emoji to celebrate this day with you.
 
-With WaiWai, you'll never run into situations like "Sweet Moses, I forgot to light my menorah!" or "No one wish me a happy Pretzel day (╥﹏╥ )" - your terminal will always keep you in touch :ok_hand:
+With WaiWai, you'll never run into situations like "Sweet Moses, I forgot to light my menorah!" or "No one wish me a happy Pretzel day (╥﹏╥  )" - your terminal will always keep you in touch :ok_hand:
 
 ## :maracas: Features
 
-- :heart_on_fire: **300+** emojis  
-- :confetti_ball: **50+** holidays & special events  
-- :calendar: Built-in calendar that handles everything  
-- :birthday: Birthday greetings! *(see the theme file)*  
-- :herb: Basic git status prompt  
+- :heart_on_fire: **300+** emojis
+- :confetti_ball: **50+** holidays & special events
+- :calendar: Built-in calendar that handles everything
+- :birthday: Birthday greetings! *(see the theme file)*
+- :herb: Basic git status prompt
 
 ## :pushpin: Requirements
 
-This theme (unlike many others) is completely [OMZ](https://ohmyz.sh)-independent.  
+This theme (unlike many others) is completely [OMZ](https://ohmyz.sh)-independent.
+
 You can happily use it with your Oh My Zsh setup if you want, but if you're a plain Z shell enjoyer, congrats: you won't need any extra steps to make all theme components work.
 
 The only package strictly required for this theme is, oddly enough, [Zsh](https://linuxize.com/post/how-to-install-and-use-zsh-on-ubuntu).
@@ -33,11 +34,12 @@ WaiWai is designed as an optional component for my [dotfiles](https://github.com
 
 These dotfile packages are recommended to be used with WaiWai:
 
-- Kitty
-- Lilex
-- Zsh
+- :cat: Kitty
+- :feather: Lilex
+- :shell: Zsh
 
-You can select only the needed packages from the dotfiles setup menu (see the [installation guide](https://github.com/kexiku/dotfiles) for details).
+You can select only the needed packages from the dotfiles installation menu  
+(see the [installation guide](https://github.com/kexiku/dotfiles) for details).
 
 ### :dna: Cloning
 
@@ -55,7 +57,7 @@ This project uses a stow-friendly folder structure, so you can easily symlink th
 stow waiwai
 ```
 
-### :open_file_folder: Sourcing
+### :mag_right: Sourcing
 
 Both Oh My Zsh and the suggested Zsh dotfiles use `ZSH_THEME` environment variable to determine which theme will be sourced in all interactive shell instances.
 
